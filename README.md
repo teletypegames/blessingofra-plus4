@@ -136,6 +136,15 @@ xplus4 +sound -warp -limitcycles 13000000 -exitscreenshot shot.png \
 - `gfx.asm` - RAM charset with the custom tiles, the software
   sprite engine, the portal animation and the fade-to-black
   transition
+- `assets_src/*.aseprite` - the graphics as hires character sets on
+  the TED palette: the actor shapes (`shapes`, the nine 8×8 shapes
+  in SHP_* order), the custom tiles (`tile_gfx`, `portal_gfx`) and
+  the intro's letters (`glyph_*`); edit them in the WarpEngine
+  Toolbox's Paint (or Aseprite/LibreSprite)
+- `gfx/*.asm` - generated from `assets_src` by *WarpEngine: Export
+  Sprite* / *Export All Sprites*; do not edit them by hand
+- `.warpengine/paint.json` - the project's shared TED colors for
+  Paint (background black)
 
 ## Memory map
 

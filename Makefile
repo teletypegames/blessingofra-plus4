@@ -7,7 +7,7 @@ PROJECT = blessingofra_plus4
 ASM    = acme
 EMU    = xplus4
 SRC    = main.asm
-SRCS   = $(wildcard *.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
 TARGET ?= $(PROJECT).prg
 
 METADATA = metadata.json

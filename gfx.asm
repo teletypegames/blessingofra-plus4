@@ -585,149 +585,17 @@ fu_hi2:
 fu_stay:
     rts
 
-; ---- the custom tiles ----
-tile_gfx:                ; CH_WALL: sandstone blocks, dark mortar
-    !byte %11111111
-    !byte %11110111
-    !byte %11110111
-    !byte %00000000
-    !byte %11111111
-    !byte %01111111
-    !byte %01111111
-    !byte %00000000
-                         ; CH_POST: a bolted plate
-    !byte %11111111
-    !byte %10000001
-    !byte %10111101
-    !byte %10100101
-    !byte %10100101
-    !byte %10111101
-    !byte %10000001
-    !byte %11111111
-
-portal_gfx:              ; CH_EXIT frame 0: closed
-    !byte %00000000
-    !byte %00011000
-    !byte %00111100
-    !byte %01100110
-    !byte %01100110
-    !byte %00111100
-    !byte %00011000
-    !byte %00000000
-                         ; frame 1: opening
-    !byte %00011000
-    !byte %00111100
-    !byte %01100110
-    !byte %11000011
-    !byte %11000011
-    !byte %01100110
-    !byte %00111100
-    !byte %00011000
-                         ; frame 2: wide open, sparkling
-    !byte %00111100
-    !byte %01100110
-    !byte %11011011
-    !byte %10111101
-    !byte %10111101
-    !byte %11011011
-    !byte %01100110
-    !byte %00111100
-                         ; frame 3: closing again
-    !byte %00011000
-    !byte %00111100
-    !byte %01100110
-    !byte %11000011
-    !byte %11000011
-    !byte %01100110
-    !byte %00111100
-    !byte %00011000
+; ---- the custom tiles (assets_src/*.aseprite, exported by WarpEngine Paint) ----
+!source "gfx/tile_gfx.asm"    ; CH_WALL: sandstone blocks, CH_POST: a bolted plate
+!source "gfx/portal_gfx.asm"  ; CH_EXIT frames 0-3: closed, opening, open, closing
 
 barmask:                 ; bar cell fills, 1-7 pixels
     !byte $80, $c0, $e0, $f0, $f8, $fc, $fe
 
-; ---- the actor shapes: 8x8, indexed by SHP_* ----
-shapes:
-                         ; SHP_RUN: the runner, a bright-eyed ball...
-    !byte %00111100
-    !byte %01111110
-    !byte %11011011
-    !byte %11111111
-    !byte %11111111
-    !byte %11111111
-    !byte %01111110
-    !byte %00111100
-                         ; ...that bobs as it goes
-    !byte %00000000
-    !byte %00111100
-    !byte %01111110
-    !byte %11011011
-    !byte %11111111
-    !byte %11111111
-    !byte %01111110
-    !byte %00111100
-                         ; SHP_SHOT: the bullet
-    !byte %00000000
-    !byte %00000000
-    !byte %00011000
-    !byte %00111100
-    !byte %00111100
-    !byte %00011000
-    !byte %00000000
-    !byte %00000000
-                         ; SHP_CUR: the corner cursor, four brackets
-    !byte %11100111
-    !byte %10000001
-    !byte %10000001
-    !byte %00000000
-    !byte %00000000
-    !byte %10000001
-    !byte %10000001
-    !byte %11100111
-                         ; SHP_STING: the scorpion's venom, a drop
-    !byte %00000000
-    !byte %00011000
-    !byte %00111100
-    !byte %01111110
-    !byte %00111100
-    !byte %00011000
-    !byte %00000000
-    !byte %00000000
-                         ; SHP_ENA: a scarab, legs out...
-    !byte %00100100
-    !byte %10111101
-    !byte %01111110
-    !byte %11011011
-    !byte %11011011
-    !byte %01111110
-    !byte %10111101
-    !byte %00100100
-                         ; ...and tucked as it scuttles
-    !byte %00100100
-    !byte %00111100
-    !byte %11111111
-    !byte %01011010
-    !byte %01011010
-    !byte %11111111
-    !byte %00111100
-    !byte %00100100
-                         ; SHP_ENB: a scorpion, claws up, the tail
-    !byte %11000011      ; swinging right...
-    !byte %01100110
-    !byte %00111100
-    !byte %01111110
-    !byte %00111100
-    !byte %00011000
-    !byte %00001100
-    !byte %00011110
-                         ; ...and left
-    !byte %11000011
-    !byte %01100110
-    !byte %00111100
-    !byte %01111110
-    !byte %00111100
-    !byte %00011000
-    !byte %00110000
-    !byte %01111000
+; ---- the actor shapes: 8x8, indexed by SHP_* (assets_src/shapes.aseprite,
+; exported by WarpEngine Paint): the runner x2, the bullet, the cursor, the
+; venom drop, the scarab x2, the scorpion x2 ----
+!source "gfx/shapes.asm"
 
 ; ---- graphics layer variables ----
 sprxl:    !fill 8, 0     ; actor pixel positions (x low/high, y)
