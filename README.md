@@ -143,7 +143,7 @@ xplus4 +sound -warp -limitcycles 13000000 -exitscreenshot shot.png \
   Toolbox's Paint (or Aseprite/LibreSprite)
 - `gfx/*.asm` - generated from `assets_src` by *WarpEngine: Export
   Sprite* / *Export All Sprites*; do not edit them by hand
-- `.warpengine/paint.json` - the project's shared TED colors for
+- `we.paint.json` - the project's shared TED colors for
   Paint (background black)
 
 ## Memory map
