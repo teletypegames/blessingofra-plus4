@@ -118,6 +118,7 @@ xplus4 +sound -warp -limitcycles 13000000 -exitscreenshot shot.png \
 
 ## Files
 
+- `lib/acmelib/` - [acmelib](https://git.teletypegames.org/libs/acmelib) 1.1.0 (a git subtree, never edited here): the screen and text routines, the big letters, the wash, the RNG, the TED effect driver, the Teletype Games intro and credits
 - `main.asm` - entry point, BASIC stub (`SYS 4109`), per-frame state
   machine, the border, the status band raster interrupt
 - `defs.asm` - TED registers, constants, palette, zero page, macros

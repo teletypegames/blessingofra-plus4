@@ -25,6 +25,7 @@ IRQVEC    = $fffe        ; the CPU's IRQ vector (RAM once banked)
 SCREEN  = $0c00          ; screen RAM (40x25 chars)
 COLRAM  = $0800          ; color RAM: luminance << 4 | hue
 COLOFF  = $fc              ; screen high byte + this = color RAM
+CLS_COLOR = BLACK          ; clear_screen (acmelib) fills the color RAM with it
 !if ((SCREEN >> 8) + COLOFF) & $ff != (COLRAM >> 8) { !error "COLOFF does not reach the color RAM" }
 CHARSET = $5000          ; RAM charset: 128 ROM chars + the tiles
 CHARROM = $d000          ; the uppercase set inside the KERNAL ROM
